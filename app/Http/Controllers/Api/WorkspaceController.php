@@ -21,7 +21,7 @@ class WorkspaceController extends Controller
     {
         $workspaces = $request->user()->workspaces()
             ->wherePivot('status', 'active')
-            ->select('workspaces.id', 'workspaces.name', 'workspaces.partner_one_name', 'workspaces.partner_two_name', 'workspaces.wedding_date', 'workspaces.timezone', 'workspaces.onboarding_completed_at')
+            ->select('workspaces.id', 'workspaces.name', 'workspaces.partner_one_name', 'workspaces.partner_two_name', 'workspaces.wedding_date', 'workspaces.relationship_started_on', 'workspaces.anniversary_reminder_enabled', 'workspaces.anniversary_reminder_days', 'workspaces.timezone', 'workspaces.onboarding_completed_at')
             ->get()
             ->map(fn (Workspace $workspace) => $this->workspacePayload($workspace));
 
@@ -162,6 +162,9 @@ class WorkspaceController extends Controller
             'partner_one_name' => $workspace->partner_one_name,
             'partner_two_name' => $workspace->partner_two_name,
             'wedding_date' => $workspace->wedding_date?->toDateString(),
+            'relationship_started_on' => $workspace->relationship_started_on?->toDateString(),
+            'anniversary_reminder_enabled' => $workspace->anniversary_reminder_enabled,
+            'anniversary_reminder_days' => $workspace->anniversary_reminder_days,
             'timezone' => $workspace->timezone,
             'onboarding_completed_at' => $workspace->onboarding_completed_at?->toIso8601String(),
         ];

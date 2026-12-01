@@ -41,6 +41,7 @@
 - Tamu: daftar, grup, impor CSV terkontrol.
 - Undangan: library, editor terpisah, preview, publish, RSVP, tema unggulan.
 - Pengaturan workspace, profil, akses partner.
+- Momen Kita: tanggal mulai hubungan, pengingat anniversary di Beranda, buku perjalanan per tahun berisi momen/foto/cerita, dan tautan publik yang dapat diterbitkan atau dinonaktifkan.
 
 ### Next — setelah MVP tervalidasi
 - Vendor directory dengan kontak, penawaran, relasi ke anggaran.
@@ -99,6 +100,9 @@
 | SETTINGS-01 | Profil, workspace, undang/cabut akses | Otorisasi dan konfirmasi tersedia |
 | HOME-02 | Rekomendasi tindakan dari data aktual | Prioritas punya alasan dan deep link; pengguna dapat menunda tujuh hari; saran hilang saat kondisi selesai |
 | COLLAB-01 | Aktivitas workspace dan catatan keputusan | Pelaku/waktu terlihat; data dibatasi ke workspace; anggota dapat memperbarui status keputusan |
+| MOM-01 | Atur tanggal hubungan dan pengingat anniversary | Pengingat tahunan dihitung dengan zona waktu workspace dan tautan ke edisi buku berikutnya |
+| MOM-02 | Susun buku perjalanan tahunan | Sampul, dedikasi, halaman momen, foto opsional, urutan, dan tema tersimpan pada workspace |
+| MOM-03 | Terbitkan dan baca buku perjalanan publik | Tautan publik hanya mengungkap konten buku; pemilik dapat menonaktifkan tautan |
 
 ## 7. Non-functional requirements
 - **Accessibility:** keyboard access, focus visible, meaningful labels, contrast WCAG AA sebagai target; prefers-reduced-motion.

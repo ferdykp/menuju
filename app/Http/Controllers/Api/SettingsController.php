@@ -30,6 +30,9 @@ class SettingsController extends Controller
             'partner_one_name' => ['required', 'string', 'max:100'],
             'partner_two_name' => ['required', 'string', 'max:100'],
             'wedding_date' => ['nullable', 'date'],
+            'relationship_started_on' => ['nullable', 'date', 'before_or_equal:today'],
+            'anniversary_reminder_enabled' => ['sometimes', 'boolean'],
+            'anniversary_reminder_days' => ['sometimes', 'integer', Rule::in([0, 1, 3, 7, 14])],
             'timezone' => ['required', 'timezone'],
         ]);
         $workspace->fill($data)->save();
@@ -37,7 +40,11 @@ class SettingsController extends Controller
         return response()->json(['workspace' => [
             'id' => $workspace->id, 'name' => $workspace->name,
             'partner_one_name' => $workspace->partner_one_name, 'partner_two_name' => $workspace->partner_two_name,
-            'wedding_date' => $workspace->wedding_date?->toDateString(), 'timezone' => $workspace->timezone,
+            'wedding_date' => $workspace->wedding_date?->toDateString(),
+            'relationship_started_on' => $workspace->relationship_started_on?->toDateString(),
+            'anniversary_reminder_enabled' => $workspace->anniversary_reminder_enabled,
+            'anniversary_reminder_days' => $workspace->anniversary_reminder_days,
+            'timezone' => $workspace->timezone,
             'onboarding_completed_at' => $workspace->onboarding_completed_at?->toIso8601String(),
         ]]);
     }

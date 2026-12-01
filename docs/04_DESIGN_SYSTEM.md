@@ -107,6 +107,15 @@ Teks keamanan, pembayaran, dan peringatan harus akurat; jangan disingkat hingga 
 - RSVP dan lokasi selalu jelas, tidak ditutup animasi; autoplay audio bersuara dilarang tanpa tindakan pengguna.
 - Preview Studio harus menggunakan rendering publik yang sama agar hasil preview konsisten.
 
+## 10.1 Buku perjalanan publik — art direction yearbook
+- Edisi anniversary tampil sebagai buku digital editorial: sampul, dedikasi, halaman momen, dan penutup.
+- Halaman berisi judul, tanggal opsional, cerita singkat, foto opsional, serta beberapa tata letak.
+- Sampul dan halaman buku boleh meriah dengan ilustrasi bunga, kilau, confetti halus, dan tema warna; dashboard tetap memakai token operasional MENUJU.
+- Efek balik halaman sekitar 460ms dan kemunculan buku sekitar 650ms; gunakan transform/opacity, kunci kontrol selama transisi, serta siapkan media halaman terdekat.
+- Desktop menampilkan satu halaman buku yang fokus; mobile mempertahankan satu halaman penuh dengan swipe dan tombol Sebelumnya/Berikutnya.
+- Hormati `prefers-reduced-motion`: halaman berpindah langsung tanpa flip, tanpa gerak ornamental, dan semua kontrol tetap tersedia.
+- Buku publik hanya merender konten yang dipilih dan diterbitkan pasangan. Tautan dapat dinonaktifkan dari editor.
+
 ## 11. Responsive decisions
 - >=1024 desktop: sidebar, table, drawer.
 - 768–1023 tablet: sidebar ringkas, grid adaptif, table bila terbaca.

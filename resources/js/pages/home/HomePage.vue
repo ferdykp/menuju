@@ -70,6 +70,12 @@ onMounted(load);
                 </div>
             </section>
 
+            <RouterLink v-if="data.anniversary_reminder" class="home-anniversary" to="/app/moments">
+                <span class="home-anniversary__icon"><FaIcon :icon="['fas', 'heart']" aria-hidden="true" /></span>
+                <span class="home-anniversary__copy"><small>MOMEN KALIAN SEGERA TIBA</small><strong>{{ data.anniversary_reminder.days_until === 0 ? 'Anniversary kalian hari ini' : `Anniversary tinggal ${data.anniversary_reminder.days_until} hari` }}</strong><span>Siapkan buku perjalanan tahun ke-{{ data.anniversary_reminder.edition_number }}.</span></span>
+                <span class="home-anniversary__action">Buka Momen Kita <FaIcon :icon="['fas', 'arrow-right']" aria-hidden="true" /></span>
+            </RouterLink>
+
             <section class="home-priorities" aria-labelledby="home-priorities-title">
                 <div class="home-priorities__heading"><div><span class="eyebrow">SARAN DARI DATA TERKINI</span><h2 id="home-priorities-title">Perlu perhatian</h2></div><span>{{ data.priorities.length ? `${data.priorities.length} prioritas` : 'Semua tertinjau' }}</span></div>
                 <div v-if="data.priorities.length" class="home-priorities__list"><article v-for="priority in data.priorities" :key="priority.key" class="home-priority" :class="`home-priority--${priority.level}`"><RouterLink :to="priority.href" class="home-priority__link"><span class="home-priority__icon"><FaIcon :icon="['fas', priority.level === 'urgent' ? 'triangle-exclamation' : 'circle-info']" aria-hidden="true" /></span><span><strong>{{ priority.title }}</strong><small>{{ priority.detail }}</small></span><FaIcon :icon="['fas','arrow-right']" aria-hidden="true" /></RouterLink><button class="home-priority__snooze" type="button" @click="snoozePriority(priority.key)">Tunda 7 hari</button></article></div>

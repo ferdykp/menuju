@@ -17,6 +17,7 @@ const FinancialRecordsPage = defineAsyncComponent(() => import('../pages/finance
 const AssetsPage = defineAsyncComponent(() => import('../pages/finance/AssetsPage.vue'));
 const ActivityPage = defineAsyncComponent(() => import('../pages/activity/ActivityPage.vue'));
 const SettingsPage = defineAsyncComponent(() => import('../pages/settings/SettingsPage.vue'));
+const MomentsPage = defineAsyncComponent(() => import('../pages/moments/MomentsPage.vue'));
 import { usePageReveal } from '../composables/usePageReveal';
 
 const route = useRoute();
@@ -45,12 +46,15 @@ const navigation = [
     { label: 'Akun', icon: 'building-columns', href: '/app/accounts', group: 'keuangan' },
     { label: 'Aset', icon: 'gem', href: '/app/assets', group: 'keuangan' },
     { label: 'Aktivitas', icon: 'clock-rotate-left', href: '/app/activity', group: 'keuangan' },
+    { label: 'Momen Kita', icon: 'book-open', href: '/app/moments', group: 'lainnya' },
+    { label: 'Pengaturan', icon: 'gear', href: '/app/settings', group: 'lainnya' },
 ];
 
 const groups = [
     { key: 'menuju', title: '' },
     { key: 'persiapan', title: 'PERSIAPAN' },
     { key: 'keuangan', title: 'KEUANGAN' },
+    { key: 'lainnya', title: 'LAINNYA' },
 ];
 
 const pageName = computed(() => navigation.find((item) => isActive(item.href))?.label ?? 'Beranda');
@@ -67,14 +71,14 @@ const mobileNavigation = [
 const shortcuts = {
     persiapan: navigation.filter((item) => item.group === 'persiapan' && item.href !== '/app/guests'),
     keuangan: navigation.filter((item) => item.group === 'keuangan'),
-    lainnya: [{ label: 'Pengaturan', icon: 'gear', href: '/app/settings' }],
+    lainnya: navigation.filter((item) => item.group === 'lainnya'),
 };
 
 function mobileItemActive(item) {
     if (item.href) return isActive(item.href);
     if (item.group === 'persiapan') return shortcuts.persiapan.some((link) => isActive(link.href));
     if (item.group === 'keuangan') return shortcuts.keuangan.some((link) => isActive(link.href));
-    if (item.group === 'lainnya') return route.path === '/app/settings';
+    if (item.group === 'lainnya') return shortcuts.lainnya.some((link) => isActive(link.href));
     return false;
 }
 
@@ -231,6 +235,7 @@ function isActive(href) {
                 <NeedDetailPage v-else-if="route.path.startsWith('/app/needs/') && currentWorkspace" :key="route.path" :workspace-id="currentWorkspace.id" />
                 <AssetsPage v-else-if="route.path.startsWith('/app/assets') && currentWorkspace" :key="route.path" :workspace-id="currentWorkspace.id" />
                 <ActivityPage v-else-if="route.path === '/app/activity' && currentWorkspace" :workspace-id="currentWorkspace.id" />
+                <MomentsPage v-else-if="route.path === '/app/moments' && currentWorkspace" :workspace-id="currentWorkspace.id" :workspace="currentWorkspace" />
                 <InvitationStudio v-else-if="route.path.startsWith('/app/invitations') && currentWorkspace" :workspace-id="currentWorkspace.id" :workspace="currentWorkspace" />
                 <FinanceHomePage v-else-if="route.path === '/app/finance' && currentWorkspace" :workspace-id="currentWorkspace.id" />
                 <FinancialRecordsPage v-else-if="['accounts','transactions','budgets','savings'].includes(route.path.split('/')[2]) && currentWorkspace" :key="route.path.split('/')[2]" :workspace-id="currentWorkspace.id" :mode="route.path.split('/')[2]" />

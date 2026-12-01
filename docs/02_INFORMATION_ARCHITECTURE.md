@@ -32,11 +32,12 @@ KEUANGAN
   Aktivitas & Keputusan
 
 LAINNYA
+  Momen Kita
   Pengaturan
 ```
-**Catatan:** sidebar memuat 15 destinasi yang cukup berbeda; kategori hanya label visual, bukan parent yang membuka mega-page. Bila pengujian pengguna menemukan terlalu padat, gunakan bagian collapsible dengan label jelas, jangan sembunyikan fitur penting secara arbitrer.
+**Catatan:** sidebar memuat 16 destinasi yang cukup berbeda; kategori hanya label visual, bukan parent yang membuka mega-page. Bila pengujian pengguna menemukan terlalu padat, gunakan bagian collapsible dengan label jelas, jangan sembunyikan fitur penting secara arbitrer.
 
-**Next:** Vendor dapat ditambahkan sebagai menu Persiapan jika implementasi valid; Pembayaran boleh muncul sebagai subview Anggaran, bukan harus menu baru. **Later:** Kenangan hanya bila ada kebutuhan jelas; jangan menghidupkan modul lama tanpa validasi.
+**Next:** Vendor dapat ditambahkan sebagai menu Persiapan jika implementasi valid; Pembayaran boleh muncul sebagai subview Anggaran, bukan harus menu baru. Momen Kita memuat pengaturan anniversary privat, edisi buku tahunan, dan editor buku. **Later:** fitur Kenangan di luar buku anniversary hanya bila ada kebutuhan jelas.
 
 ## 3. Kapan unified vs terpisah
 | Area | Keputusan | Alasan |
@@ -76,6 +77,8 @@ LAINNYA
 | Aktivitas & Keputusan | `/app/activity` | `/app/activity/decisions/:id` | Drawer catatan keputusan |
 | Pengaturan | `/app/settings` (tab settings) | — | Inline fields khusus settings |
 | Undangan publik | `/i/:slug` | — | RSVP inline dalam section publik |
+| Momen Kita | `/app/moments` | `/app/moments` (editor edisi terpilih) | Form tanggal anniversary, sampul, dan halaman momen di dalam konteks yang sama |
+| Buku perjalanan publik | `/b/:slug` | — | Buku publik full-screen, mobile-first, tanpa data workspace privat |
 
 ## 5. Aturan template halaman
 ### A. Index — data management
@@ -112,6 +115,7 @@ Tidak memakai sidebar aplikasi. Halaman full-bleed mobile-first, editorial, beru
 - Dari prioritas Beranda → objek terkait dengan filter/status yang sesuai.
 - Dari tamu → status RSVP; dari invitation library → penerima dan hasil RSVP.
 - Dari dashboard → tugas dan tenggat terdekat (deep link).
+- Dari Beranda → reminder anniversary → editor edisi buku; buku publik hanya menampilkan sampul, dedikasi, momen, dan foto yang dipilih pasangan.
 
 ## 8. Konten dan keputusan yang tidak boleh disembunyikan
 - Tanggal/jam, lokasi acara, status undangan, dan konfirmasi RSVP jelas.

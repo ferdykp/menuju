@@ -14,6 +14,7 @@ const router = createRouter({
         { path: '/reset-password', name: 'reset-password', component: () => import('./pages/auth/AuthPage.vue'), props: { mode: 'reset' } },
         { path: '/invite/:token', name: 'invite', component: () => import('./pages/auth/InvitationAcceptPage.vue') },
         { path: '/w/:slug', name: 'public-invitation', component: () => import('./pages/invitations/PublicInvitationPage.vue') },
+        { path: '/b/:slug', name: 'public-moment-book', component: () => import('./pages/moments/PublicMomentBookPage.vue') },
         { path: '/onboarding/workspace', name: 'onboarding-workspace', component: () => import('./pages/onboarding/OnboardingFlow.vue'), props: { step: 'workspace' } },
         { path: '/onboarding/couple', name: 'onboarding-couple', component: () => import('./pages/onboarding/OnboardingFlow.vue'), props: { step: 'couple' } },
         { path: '/onboarding/invite', name: 'onboarding-invite', component: () => import('./pages/onboarding/OnboardingFlow.vue'), props: { step: 'invite' } },

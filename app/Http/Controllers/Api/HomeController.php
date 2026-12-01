@@ -19,6 +19,25 @@ class HomeController extends Controller
         $totalTasks = $workspace->tasks()->count();
         $completedTasks = $workspace->tasks()->where('status', 'completed')->count();
         $today = today($workspace->timezone);
+        $anniversaryReminder = null;
+        if ($workspace->anniversary_reminder_enabled && $workspace->relationship_started_on) {
+            $relationshipDate = $workspace->relationship_started_on;
+            $dayForYear = fn (int $year) => $today->copy()->setDate(
+                $year,
+                $relationshipDate->month,
+                min($relationshipDate->day, $today->copy()->setDate($year, $relationshipDate->month, 1)->endOfMonth()->day),
+            )->startOfDay();
+            $anniversaryDate = $dayForYear($today->year);
+            if ($anniversaryDate->lt($today)) $anniversaryDate = $dayForYear($today->year + 1);
+            $daysUntil = (int) $today->diffInDays($anniversaryDate, false);
+            if ($daysUntil <= (int) $workspace->anniversary_reminder_days) {
+                $anniversaryReminder = [
+                    'date' => $anniversaryDate->toDateString(),
+                    'days_until' => $daysUntil,
+                    'edition_number' => max(1, $anniversaryDate->year - $relationshipDate->year),
+                ];
+            }
+        }
         $upcomingTasks = $workspace->tasks()
             ->whereNot('status', 'completed')
             ->whereNotNull('due_at')
@@ -68,6 +87,7 @@ class HomeController extends Controller
                 'timezone' => $workspace->timezone,
                 'days_until_wedding' => $workspace->wedding_date ? now($workspace->timezone)->startOfDay()->diffInDays($workspace->wedding_date, false) : null,
             ],
+            'anniversary_reminder' => $anniversaryReminder,
             'tasks' => [
                 'total' => $totalTasks,
                 'completed' => $completedTasks,

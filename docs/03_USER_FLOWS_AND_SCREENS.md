@@ -20,6 +20,10 @@
 | ON-04 | Onboarding | Selesai | P | Ke beranda |
 | HM-01 | Beranda | Home populated | P | Buka prioritas teratas |
 | HM-02 | Beranda | Home with sparse/new workspace data | S | Keep summary cards visible; explain each missing dataset and link to its create/manage screen |
+| HM-03 | Beranda | Anniversary reminder | P | Open the annual memory-book editor |
+| MK-01 | Momen Kita | Anniversary date, reminder, and edition library | P | Set the relationship date or open/create this year's edition |
+| MK-02 | Momen Kita | Annual book editor | P | Save the cover and add/reorder memory pages |
+| MK-03 | Buku publik | Animated memory-book reader | P | Turn pages through the shared anniversary edition |
 | JR-01 | Perjalanan | Timeline milestone | P | Lihat milestone |
 | JR-02 | Perjalanan | Detail milestone | P | Lihat tugas terkait |
 | JR-03 | Perjalanan | Add/edit milestone | M | Simpan |

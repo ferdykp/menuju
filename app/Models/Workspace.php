@@ -23,12 +23,21 @@ class Workspace extends Model
         'partner_one_name',
         'partner_two_name',
         'wedding_date',
+        'relationship_started_on',
+        'anniversary_reminder_enabled',
+        'anniversary_reminder_days',
         'timezone',
     ];
 
     protected function casts(): array
     {
-        return ['wedding_date' => 'date', 'onboarding_completed_at' => 'datetime'];
+        return [
+            'wedding_date' => 'date',
+            'relationship_started_on' => 'date',
+            'anniversary_reminder_enabled' => 'boolean',
+            'anniversary_reminder_days' => 'integer',
+            'onboarding_completed_at' => 'datetime',
+        ];
     }
 
     public function owner(): BelongsTo
@@ -76,4 +85,5 @@ class Workspace extends Model
     public function activities(): HasMany { return $this->hasMany(WorkspaceActivity::class); }
     public function decisions(): HasMany { return $this->hasMany(WorkspaceDecision::class); }
     public function prioritySnoozes(): HasMany { return $this->hasMany(HomePrioritySnooze::class); }
+    public function momentBooks(): HasMany { return $this->hasMany(MomentBook::class); }
 }

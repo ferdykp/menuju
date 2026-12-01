@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\GuestController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\HomeController;
 use App\Http\Controllers\Api\MilestoneController;
+use App\Http\Controllers\Api\MomentBookController;
 use App\Http\Controllers\Api\NeedController;
 use App\Http\Controllers\Api\NeedCategoryController;
 use App\Http\Controllers\Api\InvitationController;
@@ -61,12 +62,25 @@ Route::middleware('web')->group(function (): void {
     Route::get('/public/invitations/{invitation:slug}/cover', [PublicInvitationController::class, 'cover'])->middleware('throttle:60,1');
     Route::get('/public/invitations/{invitation:slug}/gallery/{galleryImage}', [PublicInvitationController::class, 'galleryImage'])->middleware('throttle:60,1');
     Route::post('/public/invitations/{invitation:slug}/rsvp', [PublicInvitationController::class, 'rsvp'])->middleware('throttle:8,1');
+    Route::get('/public/moment-books/{book:slug}', [MomentBookController::class, 'publicShow'])->middleware('throttle:60,1');
+    Route::get('/public/moment-books/{book:slug}/cover', [MomentBookController::class, 'serveImage'])->middleware('throttle:60,1');
+    Route::get('/public/moment-books/{book:slug}/pages/{page}/image', [MomentBookController::class, 'serveImage'])->middleware('throttle:60,1');
 
     Route::middleware(['auth', PreventPrivateResponseCaching::class])->group(function (): void {
         Route::get('/workspaces', [WorkspaceController::class, 'index']);
         Route::post('/workspaces', [WorkspaceController::class, 'store']);
         Route::get('/workspaces/{workspace}/members', [WorkspaceController::class, 'members']);
         Route::patch('/workspaces/{workspace}/settings', [SettingsController::class, 'updateWorkspace']);
+        Route::get('/workspaces/{workspace}/moment-books', [MomentBookController::class, 'index']);
+        Route::put('/workspaces/{workspace}/moment-books/settings', [MomentBookController::class, 'saveSettings']);
+        Route::post('/workspaces/{workspace}/moment-books', [MomentBookController::class, 'store']);
+        Route::patch('/workspaces/{workspace}/moment-books/{book}', [MomentBookController::class, 'update']);
+        Route::post('/workspaces/{workspace}/moment-books/{book}/cover', [MomentBookController::class, 'uploadCover']);
+        Route::post('/workspaces/{workspace}/moment-books/{book}/publish', [MomentBookController::class, 'publish']);
+        Route::post('/workspaces/{workspace}/moment-books/{book}/pages', [MomentBookController::class, 'storePage']);
+        Route::patch('/workspaces/{workspace}/moment-books/{book}/pages/{page}', [MomentBookController::class, 'updatePage']);
+        Route::delete('/workspaces/{workspace}/moment-books/{book}/pages/{page}', [MomentBookController::class, 'deletePage']);
+        Route::post('/workspaces/{workspace}/moment-books/{book}/pages/{page}/image', [MomentBookController::class, 'uploadPageImage']);
         Route::patch('/profile', [SettingsController::class, 'updateProfile']);
         Route::delete('/workspaces/{workspace}/invitations/pending', [SettingsController::class, 'cancelInvitation']);
         Route::delete('/workspaces/{workspace}/members/{member}', [SettingsController::class, 'revokePartner']);

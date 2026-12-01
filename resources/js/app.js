@@ -14,8 +14,10 @@ import {
     faArrowUp,
     faArrowUpRightFromSquare,
     faBars,
+    faBookOpen,
     faBuildingColumns,
     faCalendarDays,
+    faCamera,
     faCheck,
     faChevronDown,
     faChevronLeft,
@@ -65,7 +67,7 @@ import router from './router';
 import { useToast } from './composables/toastBus';
 
 library.add(
-    faArrowDown, faArrowLeft, faArrowRight, faArrowUp, faArrowUpRightFromSquare, faBars, faBuildingColumns, faCalendarDays, faCheck, faChartPie, faChevronDown,
+    faArrowDown, faArrowLeft, faArrowRight, faArrowUp, faArrowUpRightFromSquare, faBars, faBookOpen, faBuildingColumns, faCalendarDays, faCamera, faCheck, faChartPie, faChevronDown,
     faChevronLeft, faChevronRight, faCircleCheck, faCircleInfo, faClock, faClockRotateLeft, faEllipsis,
     faEnvelopeOpenText, faEye, faGear, faGem, faHeart, faHouse, faImage, faImages, faLeaf, faLink, faListCheck, faLock, faLocationDot, faMagnifyingGlass,
     faMoneyBillWave, faPalette, faPeopleGroup, faPen, faPiggyBank, faPlus, faArrowRightArrowLeft, faBoxArchive, faRoute, faRotate, faScaleBalanced,
@@ -98,6 +100,7 @@ function successfulActionMessage(config) {
 
     // These flows already show their own contextual success content.
     if (path.startsWith('/api/auth/') || path.includes('/public/invitations/') && path.endsWith('/rsvp')) return '';
+    if (path.includes('/moment-books')) return '';
     if (path.endsWith('/guests/import/preview')) return '';
     if (path.includes('/settings') || path === '/api/profile' || /\/(members|invites|invitations\/pending)(\/|$)/.test(path)) return '';
     if (/\/api\/workspaces\/\d+\/(invites|complete)$/.test(path)) return '';
