@@ -29,6 +29,7 @@ const pageImagePreviewUrl = ref('');
 const anniversaryInput = ref(null);
 const previewButton = ref(null);
 const previewModal = ref(null);
+const MAX_MOMENT_IMAGE_BYTES = 8 * 1024 * 1024;
 const { open: confirmOpen, options: confirmOptions, confirm: askConfirm, finish: finishConfirm } = useConfirmDialog();
 
 const coupleNames = computed(() => [props.workspace.partner_one_name, props.workspace.partner_two_name].filter(Boolean).join(' & '));
@@ -64,6 +65,14 @@ const pageGuard = useUnsavedForm({
 
 function blankPage() {
     return { title: '', moment_date: '', story: '', layout: 'photo-left' };
+}
+
+function requestFailureMessage(exception, fallback) {
+    const status = exception.response?.status;
+    if (status === 413) return 'Server menolak ukuran foto. Batas aplikasi 8 MB; pilih foto lebih kecil atau naikkan batas unggah pada server.';
+    if (status === 419) return 'Sesi sudah berakhir. Muat ulang halaman lalu coba simpan lagi.';
+    if (!exception.response) return 'Server tidak mengirim balasan. Periksa koneksi dan batas unggah server, lalu coba lagi.';
+    return exception.response.data?.message || fallback;
 }
 
 async function load(preserveBookDraft = true) {
@@ -191,19 +200,25 @@ async function savePage() {
     if (!book.value || !pageDraft.value) return;
     saving.value = true;
     error.value = '';
+    let pageContentSaved = false;
+    let uploadingPageImage = false;
     try {
         const payload = { ...pageDraft.value, moment_date: pageDraft.value.moment_date || null };
         if (editingPageId.value) {
             await axios.patch(`/api/workspaces/${props.workspaceId}/moment-books/${book.value.id}/pages/${editingPageId.value}`, payload);
+            pageContentSaved = true;
         } else {
             const { data } = await axios.post(`/api/workspaces/${props.workspaceId}/moment-books/${book.value.id}/pages`, payload);
+            pageContentSaved = true;
             editingPageId.value = data.page.id;
             await load();
         }
         if (pageImageDraft.value && editingPageId.value) {
             const body = new FormData();
             body.append('image', pageImageDraft.value);
+            uploadingPageImage = true;
             await axios.post(`/api/workspaces/${props.workspaceId}/moment-books/${book.value.id}/pages/${editingPageId.value}/image`, body);
+            uploadingPageImage = false;
             clearPageImageDraft();
         }
         await load();
@@ -211,7 +226,15 @@ async function savePage() {
         pageSnapshot.value = '';
         notice.value = 'Halaman kenangan tersimpan.';
     } catch (exception) {
-        const message = exception.response?.data?.message || 'Halaman belum berhasil disimpan. Coba lagi.';
+        const fallback = pageContentSaved && uploadingPageImage
+            ? 'Cerita berhasil disimpan, tetapi foto belum berhasil diunggah. Coba pilih foto yang lebih kecil atau ulangi unggah.'
+            : 'Halaman belum berhasil disimpan. Coba lagi.';
+        const uploadRejected = uploadingPageImage && pageContentSaved && exception.response?.status === 413;
+        const message = uploadRejected
+            ? 'Cerita berhasil disimpan, tetapi server menolak ukuran foto. Pilih foto lebih kecil atau naikkan batas unggah server.'
+            : pageContentSaved && uploadingPageImage
+                ? `Cerita berhasil disimpan, tetapi foto gagal diunggah. ${requestFailureMessage(exception, fallback)}`
+                : requestFailureMessage(exception, fallback);
         if (editingPageId.value) await load();
         error.value = message;
     } finally {
@@ -247,6 +270,11 @@ async function uploadImage(event, target) {
     const image = event.target.files?.[0];
     event.target.value = '';
     if (!image || !book.value) return;
+    if (image.size > MAX_MOMENT_IMAGE_BYTES) {
+        error.value = 'Ukuran foto maksimal 8 MB. Pilih foto yang lebih kecil.';
+        notice.value = '';
+        return;
+    }
     const body = new FormData();
     body.append('image', image);
     saving.value = true;
@@ -256,7 +284,7 @@ async function uploadImage(event, target) {
         await load();
         notice.value = 'Foto berhasil ditambahkan.';
     } catch (exception) {
-        error.value = exception.response?.data?.message || 'Foto belum berhasil diunggah. Gunakan JPG, PNG, atau WebP hingga 8 MB.';
+        error.value = requestFailureMessage(exception, 'Foto belum berhasil diunggah. Gunakan JPG, PNG, atau WebP hingga 8 MB.');
     } finally {
         saving.value = false;
     }
@@ -266,6 +294,11 @@ function selectPageImage(event) {
     const image = event.target.files?.[0];
     event.target.value = '';
     if (!image) return;
+    if (image.size > MAX_MOMENT_IMAGE_BYTES) {
+        error.value = 'Ukuran foto maksimal 8 MB. Pilih foto yang lebih kecil.';
+        notice.value = '';
+        return;
+    }
     clearPageImageDraft();
     pageImageDraft.value = image;
     pageImagePreviewUrl.value = URL.createObjectURL(image);
